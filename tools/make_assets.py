@@ -181,6 +181,45 @@ ICONS = {
         "X...X...X.X",
         "XXXXXXXXXXX",
     ],
+    "trophy": [
+        "XXXXXXXXXXX",
+        "X.XXXXXXX.X",
+        "X.XXXOXXX.X",
+        ".XXXXXXXXX.",
+        "..XXXXXXX..",
+        "...XXXXX...",
+        "....XXX....",
+        "....XOX....",
+        "...XXXXX...",
+        "..XXXXXXX..",
+        "..OOOOOOO..",
+    ],
+    "medal": [
+        "XX.......XX",
+        ".XX.....XX.",
+        "..XX...XX..",
+        "...XX.XX...",
+        "....OOO....",
+        "...OOOOO...",
+        "..OXXXXXO..",
+        "..OOOOXOO..",
+        "..OOOXOOO..",
+        "...OOXOO...",
+        "....OOO....",
+    ],
+    "megaphone": [
+        ".........XX",
+        ".......XXXX",
+        ".....XXXXXX",
+        "XXXXXXXXXXX",
+        "XOOXXXXXXXX",
+        "XOOXXXXXXXX",
+        "XXXXXXXXXXX",
+        "..XX.XXXXXX",
+        "..XX...XXXX",
+        "..XX.....XX",
+        "..XX.......",
+    ],
 }
 
 
@@ -228,6 +267,55 @@ def card(num, name, kicker, desc, tags, icon_name, seed):
     return svg_doc(W, H, parts, f"{name} project card")
 
 
+def post_card(num, result, event, kicker, desc, tags, icon_name, seed):
+    """LinkedIn hackathon post card: result headline up top, event details below."""
+    W, H = 460, 310
+    rnd = random.Random(seed)
+    parts = [f'<clipPath id="c"><rect width="{W}" height="{H}" rx="14"/></clipPath>', '<g clip-path="url(#c)">']
+    parts.append(f'<rect width="{W}" height="{H}" fill="{BG2}"/>')
+    art = sky(W, 150, rnd, 0, 80, 20)
+    art += skyline(W, 150, rnd, [(B1, 3, 10, 0.10), (B2, 2, 6, 0.2)])
+    parts.append('<g>' + "".join(art) + '</g>')
+    # icon tile on the left, result headline beside it
+    parts.append(f'<rect x="22" y="50" width="92" height="88" rx="12" fill="{BG}" stroke="{LINE}"/>')
+    parts += icon(icon_name, 68, 94, p=6)
+    parts.append(f'<text x="134" y="88" font-family="{MONO}" font-size="11" letter-spacing="2" fill="{MUTED}">RESULT</text>')
+    size = 26 if len(result) <= 14 else 21
+    parts.append(f'<text x="134" y="120" font-family="{MONO}" font-size="{size}" font-weight="700" fill="{AMBER}">{esc(result)}</text>')
+    _, c = chip(16, 14, f"LINKEDIN POST / {num:02d}", size=10, pad=8, stroke=LINE, fill=BG, color=MUTED)
+    parts.append(c)
+    parts.append(f'<rect x="{W - 44}" y="14" width="28" height="24" rx="4" fill="{AMBER}"/>'
+                 f'<text x="{W - 30}" y="31" text-anchor="middle" font-family="{MONO}" font-size="14" '
+                 f'font-weight="700" fill="{BG}">in</text>')
+    parts.append(f'<line x1="0" y1="150" x2="{W}" y2="150" stroke="{LINE}"/>')
+    parts.append(f'<text x="22" y="184" font-family="{MONO}" font-size="17" font-weight="700" fill="{IVORY}">{esc(event)}</text>')
+    parts.append(f'<text x="22" y="204" font-family="{MONO}" font-size="10.5" letter-spacing="1.5" fill="{AMBER}">{esc(kicker)}</text>')
+    for i, line in enumerate(desc):
+        parts.append(f'<text x="22" y="{230 + i * 18}" font-family="{MONO}" font-size="12.5" fill="{MUTED}">{esc(line)}</text>')
+    x = 22
+    for t in tags:
+        w, c = chip(x, 270, t, size=10, pad=8, stroke=LINE, fill=BG2, color=IVORY)
+        parts.append(c)
+        x += w + 8
+    parts.append(f'<text x="{W - 22}" y="287" text-anchor="end" font-family="{MONO}" font-size="12" fill="{AMBER}">read post ↗</text>')
+    parts.append('</g>')
+    parts.append(f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="14" fill="none" stroke="{LINE}"/>')
+    return svg_doc(W, H, parts, f"{event}: {result}")
+
+
+POSTS = [
+    ("microsoft-codeathon", "1ST RUNNER-UP", "Microsoft India Codeathon", "FORGE ALUMNUS × MICROSOFT · TEAM RAVEN",
+     ["2nd in the prelims, then 1st runners-up", "in the finale at Microsoft Hyderabad."],
+     ["TEAM RAVEN", "PROTOTYPE", "PITCH"], "trophy"),
+    ("acentra-hackathon", "TOP 10 · 7TH", "Acentra Health Hackathon", "FORGE × ACENTRA · FINALE @ SRM CHENNAI",
+     ["Cleared 2 rounds with INVENTRA, then built", "ClaimShield Nexus for the grand finale."],
+     ["INVENTRA", "CLAIMSHIELD", "AI"], "medal"),
+    ("sih-2026", "QUALIFIED", "Smart India Hackathon 2026", "INTERNAL ROUND CLEARED · TEAM RAVEN",
+     ["RakshaCast: disaster monitoring with a", "live multi-layer hazard map."],
+     ["RAKSHACAST", "GEOSPATIAL", "AI"], "storm"),
+]
+
+
 def svg_doc(w, h, parts, title):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" '
             f'shape-rendering="crispEdges" role="img" aria-label="{esc(title)}"><title>{esc(title)}</title>'
@@ -254,4 +342,6 @@ if __name__ == "__main__":
     (OUT / "footer.svg").write_text(footer(), encoding="utf-8")
     for i, (slug, name, kicker, desc, tags, ic) in enumerate(CARDS, 1):
         (OUT / f"card-{slug}.svg").write_text(card(i, name, kicker, desc, tags, ic, i * 13), encoding="utf-8")
+    for i, (slug, result, event, kicker, desc, tags, ic) in enumerate(POSTS, 1):
+        (OUT / f"post-{slug}.svg").write_text(post_card(i, result, event, kicker, desc, tags, ic, 100 + i * 7), encoding="utf-8")
     print("wrote", sorted(p.name for p in OUT.iterdir()))

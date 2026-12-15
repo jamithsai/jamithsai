@@ -28,7 +28,8 @@ I'm **J Amith Sai**, an **aspiring tech professional** passionate about **AI, so
 I like turning ideas into solutions, I embrace challenges, and I build for impact.
 
 - 🔭 Currently building **[RakshaCast](https://github.com/jamithsai/RakshaCast)**, a hyper-local severe weather early-warning system
-- 🏆 Built **[ClaimShield Nexus](https://github.com/jamithsai/claimshield-nexus)** for the Acentra Health Hiring Hackathon
+- 🏆 1st runner-up at the **Microsoft India Codeathon** with Team RAVEN
+- 🥇 Top 10 (7th) at the **Forge × Acentra Health Hackathon** finale with [ClaimShield Nexus](https://github.com/jamithsai/claimshield-nexus)
 - 🧠 Exploring AI/ML, full-stack systems and anything that ships
 - 🤝 Open to hackathon teams, internships and collaborations
 
@@ -78,13 +79,15 @@ class Amith:
 
 ## `~/hackathons`
 
-| Event | Project | Highlights |
-| :-- | :-- | :-- |
-| 🏆 Acentra Health Hiring Hackathon | [ClaimShield Nexus](https://github.com/jamithsai/claimshield-nexus) | Healthcare fraud, waste and abuse intelligence platform. All 20+ problem-statement requirements implemented and tested |
-
-<p align="center">
-  <a href="https://www.linkedin.com/in/j-amith-sai-919661328/recent-activity/all/"><img src="https://img.shields.io/badge/See%20my%20hackathon%20wins%20on-LinkedIn-F2B84B?style=for-the-badge&logo=linkedin&logoColor=E8E4DA&labelColor=121A30" alt="See my hackathon wins on LinkedIn" /></a>
-</p>
+<table align="center">
+  <tr>
+    <td><a href="https://www.linkedin.com/feed/update/urn:li:activity:7510398620941279232/"><img src="./assets/post-microsoft-codeathon.svg" alt="Microsoft India Codeathon: 1st runner-up" width="100%" /></a></td>
+    <td><a href="https://www.linkedin.com/feed/update/urn:li:activity:7519079560798199808/"><img src="./assets/post-acentra-hackathon.svg" alt="Forge x Acentra Health Hackathon: top 10, 7th overall" width="100%" /></a></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><a href="https://www.linkedin.com/feed/update/urn:li:activity:7509648050307522560/"><img src="./assets/post-sih-2026.svg" alt="Smart India Hackathon 2026: internal round cleared" width="50%" /></a></td>
+  </tr>
+</table>
 
 ## `~/github-stats`
 
